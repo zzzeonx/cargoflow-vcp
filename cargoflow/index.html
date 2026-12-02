@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CargoFlow VCP | Fila priorizada</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="font-cargo bg-slate-100 text-slate-800 min-h-screen">
+
+  <header class="bg-azul-header text-white">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="logo-barras" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div>
+          <p class="font-bold leading-tight tracking-wide uppercase">CargoFlow VCP</p>
+          <p class="text-xs leading-tight subtitulo-logo">Terminal de Cargas de Viracopos</p>
+        </div>
+      </div>
+      <p class="text-sm text-blue-100 text-right">Planejador de turno</p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1 mb-6">
+      <h1 class="text-2xl font-bold text-azul-titulo">Fila priorizada</h1>
+      <p class="text-sm text-slate-600">Horário da simulação: 16h10</p>
+    </div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div class="card">
+        <p class="text-sm text-slate-500">Lotes na fila</p>
+        <p class="text-3xl font-bold text-azul-titulo">4</p>
+      </div>
+      <div class="card">
+        <p class="text-sm text-slate-500">Em risco alto</p>
+        <p class="text-3xl font-bold text-red-700">1</p>
+      </div>
+      <div class="card">
+        <p class="text-sm text-slate-500">Saldo do voo das 19h30</p>
+        <p class="text-3xl font-bold text-azul-titulo">1.500 kg</p>
+      </div>
+    </section>
+
+    <section class="alerta mb-6">
+      <p class="font-bold text-red-800 mb-3">LT-0417: tempo insuficiente</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <p class="text-2xl font-bold text-red-700">95 min</p>
+          <p class="text-sm text-red-700">para concluir</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-red-700">80 min</p>
+          <p class="text-sm text-red-700">até o corte</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-red-700">15 min</p>
+          <p class="text-sm text-red-700">além do tempo disponível</p>
+        </div>
+      </div>
+      <p class="text-sm text-red-700 mt-3">Necessários 95 min para concluir; faltam 80 min para o corte.</p>
+    </section>
+
+    <section class="card tabela-wrap overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-600">
+          <tr>
+            <th class="px-4 py-3">Lote</th>
+            <th class="px-4 py-3">Serviço</th>
+            <th class="px-4 py-3">Destino</th>
+            <th class="px-4 py-3">Corte</th>
+            <th class="px-4 py-3">Tempo restante</th>
+            <th class="px-4 py-3">Volumes recebidos</th>
+            <th class="px-4 py-3">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr class="linha-risco">
+            <td class="px-4 py-3 font-bold">LT-0417</td>
+            <td class="px-4 py-3">Expresso</td>
+            <td class="px-4 py-3">REC</td>
+            <td class="px-4 py-3">17h30</td>
+            <td class="px-4 py-3">80 min</td>
+            <td class="px-4 py-3">4 de 6</td>
+            <td class="px-4 py-3"><span class="badge badge-risco">Risco alto</span></td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-bold">LT-0419</td>
+            <td class="px-4 py-3">Premium</td>
+            <td class="px-4 py-3">VCP</td>
+            <td class="px-4 py-3">19h10</td>
+            <td class="px-4 py-3">180 min</td>
+            <td class="px-4 py-3">6 de 6</td>
+            <td class="px-4 py-3"><span class="badge badge-atencao">Atenção</span></td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-bold">LT-0420</td>
+            <td class="px-4 py-3">Standard</td>
+            <td class="px-4 py-3">GRU</td>
+            <td class="px-4 py-3">20h00</td>
+            <td class="px-4 py-3">230 min</td>
+            <td class="px-4 py-3">3 de 3</td>
+            <td class="px-4 py-3"><span class="badge badge-ok">Ok</span></td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-bold">LT-0425</td>
+            <td class="px-4 py-3">Expresso</td>
+            <td class="px-4 py-3">CNF</td>
+            <td class="px-4 py-3">21h00</td>
+            <td class="px-4 py-3">290 min</td>
+            <td class="px-4 py-3">2 de 2</td>
+            <td class="px-4 py-3"><span class="badge badge-ok">Ok</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="text-xs text-slate-500 mt-4">
+      Ordenação: menor tempo até o corte. Em caso de empate, Premium, Expresso e Standard, nessa ordem.
+    </p>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-6">
+    Ambiente simulado com dados fictícios
+  </footer>
+
+</body>
+</html>
